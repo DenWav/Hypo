@@ -10,6 +10,7 @@ nexusPublishing.repositories {
 }
 
 tasks.register("printVersion") {
+    description = "Print the current version"
     doFirst {
         println(version)
     }

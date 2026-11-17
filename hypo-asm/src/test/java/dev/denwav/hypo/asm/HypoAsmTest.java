@@ -42,7 +42,7 @@ public class HypoAsmTest {
     private static Path testJar;
 
     private static class CustomTestException extends Exception {
-        public CustomTestException(final String message) {
+        private CustomTestException(final String message) {
             super(message);
         }
     }

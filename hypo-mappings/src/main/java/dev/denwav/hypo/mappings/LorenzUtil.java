@@ -327,8 +327,8 @@ public final class LorenzUtil {
     public static void removeClassMapping(final @NotNull ClassMapping<?, ?> mapping) {
         if (mapping instanceof TopLevelClassMapping) {
             removeTopLevelClassMapping(mapping, mapping.getMappings());
-        } else if (mapping instanceof InnerClassMapping) {
-            removeInnerClassMapping(mapping, ((InnerClassMapping) mapping).getParent());
+        } else if (mapping instanceof final InnerClassMapping innerClassMapping) {
+            removeInnerClassMapping(mapping, innerClassMapping.getParent());
         }
     }
 
@@ -525,10 +525,10 @@ public final class LorenzUtil {
      */
     @Contract(value = "_ -> param1", pure = true)
     static @NotNull MappingSetImpl checkType(final @NotNull MappingSet mappingSet) {
-        if (!(mappingSet instanceof MappingSetImpl)) {
+        if (!(mappingSet instanceof MappingSetImpl impl)) {
             throw new IllegalArgumentException("Argument is not an instance of " + MappingSetImpl.class.getName());
         }
-        return (MappingSetImpl) mappingSet;
+        return impl;
     }
 
     /**
@@ -553,10 +553,10 @@ public final class LorenzUtil {
      */
     @Contract(value = "_ -> param1", pure = true)
     static @NotNull MethodMappingImpl checkType(final @NotNull MethodMapping mapping) {
-        if (!(mapping instanceof MethodMappingImpl)) {
+        if (!(mapping instanceof MethodMappingImpl impl)) {
             throw new IllegalArgumentException("Argument is not an instance of " + MethodMappingImpl.class.getName());
         }
-        return (MethodMappingImpl) mapping;
+        return impl;
     }
 
     /**

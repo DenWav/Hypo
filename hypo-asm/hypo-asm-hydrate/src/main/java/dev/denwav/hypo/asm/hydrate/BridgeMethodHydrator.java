@@ -89,20 +89,20 @@ public class BridgeMethodHydrator implements HydrationProvider<AsmMethodData> {
             }
 
             if (state == State.IN_PARAMS) {
-                if (!(insn instanceof VarInsnNode) || ((VarInsnNode) insn).var != nextLvt) {
+                if (!(insn instanceof final VarInsnNode node) || node.var != nextLvt) {
                     state = State.INVOKE;
                 }
             }
 
             final int opcode = insn.getOpcode();
             switch (state) {
-                case IN_PARAMS:
+                case IN_PARAMS -> {
                     nextLvt++;
                     if (opcode == Opcodes.LLOAD || opcode == Opcodes.DLOAD) {
                         nextLvt++;
                     }
-                    break;
-                case INVOKE:
+                }
+                case INVOKE -> {
                     // Must be a virtual or interface or special invoke instruction
                     if (opcode != Opcodes.INVOKEVIRTUAL && opcode != Opcodes.INVOKEINTERFACE && opcode != Opcodes.INVOKESPECIAL) {
                         return;
@@ -111,18 +111,19 @@ public class BridgeMethodHydrator implements HydrationProvider<AsmMethodData> {
                     //noinspection DataFlowIssue
                     invokeInsn = (MethodInsnNode) insn;
                     state = State.RETURN;
-                    break;
-                case RETURN:
+                }
+                case RETURN -> {
                     // The next instruction must be a return
                     if (opcode < Opcodes.IRETURN || opcode > Opcodes.RETURN) {
                         return;
                     }
 
                     state = State.OTHER_INSN;
-                    break;
-                case OTHER_INSN:
+                }
+                case OTHER_INSN -> {
                     // We shouldn't see any other instructions
                     return;
+                }
             }
         }
 

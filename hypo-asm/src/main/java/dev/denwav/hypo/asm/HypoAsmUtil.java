@@ -61,7 +61,6 @@ public final class HypoAsmUtil {
      * @param type The {@code asm} {@link Type} to convert to a Hypo {@link TypeDescriptor}.
      * @return A {@link TypeDescriptor} which matches the given {@link Type}.
      */
-    @SuppressWarnings("ReferenceEquality")
     public static @NotNull TypeDescriptor toJvmType(final @NotNull Type type) {
         if (type.getSort() == Type.METHOD) {
             throw new IllegalArgumentException("Given type is a method descriptor: " + type);

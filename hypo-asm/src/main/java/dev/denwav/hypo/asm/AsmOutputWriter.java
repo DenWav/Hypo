@@ -118,12 +118,12 @@ public final class AsmOutputWriter implements HypoOutputWriter {
         if (data == null) {
             throw new IllegalStateException("Can no longer find " + entry.getName());
         }
-        if (!(data instanceof AsmClassData)) {
+        if (!(data instanceof final AsmClassData asmData)) {
             throw new IllegalStateException("Cannot handle ClassData objects which are not " +
                 AsmClassData.class.getName() + " - found: " + data.getClass().getName());
         }
 
-        final ClassNode node = ((AsmClassData) data).getNode();
+        final ClassNode node = asmData.getNode();
         final ClassWriter writer = new ClassWriter(this.writerFlags.applyAsInt(node));
         node.accept(writer);
 

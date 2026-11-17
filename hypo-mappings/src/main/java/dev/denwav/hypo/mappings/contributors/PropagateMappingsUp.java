@@ -87,7 +87,7 @@ public class PropagateMappingsUp implements ChangeContributor {
         final MethodMapping methodMapping;
         if (classMapping != null) {
             methodMapping = getMethodMapping(classMapping, method.name(), method.descriptorText());
-            if (methodMapping != null && methodMapping != baseMapping) {
+            if (methodMapping != null && !methodMapping.equals(baseMapping)) {
                 // There already exists a parent mapping
                 remove(registry, baseMapping);
                 walkSuper = false;

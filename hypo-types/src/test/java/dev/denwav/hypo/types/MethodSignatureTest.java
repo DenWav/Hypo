@@ -155,27 +155,27 @@ class MethodSignatureTest {
         @NotNull List<TypeParameter> params,
         @NotNull List<T> types
     ) {
-        public static <T> TypeMapping<T> of(final @NotNull List<TypeParameter> params, final @NotNull List<T> types) {
+        private static <T> TypeMapping<T> of(final @NotNull List<TypeParameter> params, final @NotNull List<T> types) {
             return new TypeMapping<>(params, types);
         }
 
-        public static <T> TypeMapping<T> of(final @NotNull TypeParameter param, final @NotNull List<T> types) {
+        private static <T> TypeMapping<T> of(final @NotNull TypeParameter param, final @NotNull List<T> types) {
             return new TypeMapping<>(List.of(param), types);
         }
 
-        public static <T> TypeMapping<T> of(final @NotNull List<T> types) {
+        private static <T> TypeMapping<T> of(final @NotNull List<T> types) {
             return new TypeMapping<>(List.of(), types);
         }
 
-        public static <T> TypeMapping<T> of(final @NotNull List<TypeParameter> params, final @NotNull T type) {
+        private static <T> TypeMapping<T> of(final @NotNull List<TypeParameter> params, final @NotNull T type) {
             return new TypeMapping<>(params, List.of(type));
         }
 
-        public static <T> TypeMapping<T> of(final @NotNull TypeParameter param, final @NotNull T type) {
+        private static <T> TypeMapping<T> of(final @NotNull TypeParameter param, final @NotNull T type) {
             return new TypeMapping<>(List.of(param), List.of(type));
         }
 
-        public static <T> TypeMapping<T> of(final @NotNull T type) {
+        private static <T> TypeMapping<T> of(final @NotNull T type) {
             return new TypeMapping<>(List.of(), List.of(type));
         }
     }

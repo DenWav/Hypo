@@ -72,6 +72,6 @@ public abstract class AbstractMappingsChange implements MappingsChange {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.target);
+        return this.target.hashCode();
     }
 }
