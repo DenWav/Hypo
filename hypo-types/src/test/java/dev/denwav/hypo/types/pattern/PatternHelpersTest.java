@@ -96,13 +96,12 @@ class PatternHelpersTest {
     }
 
     // -------------------------------------------------------------------------
-    // MethodPatterns (instance methods)
+    // MethodPatterns
     // -------------------------------------------------------------------------
 
     @TestFactory
     @DisplayName("MethodPatterns - hasParams, hasReturnType, hasThrows, hasTypeParameters")
     Stream<DynamicNode> methodPatterns() throws JvmTypeParseFailureException {
-        final MethodPatterns mp = new MethodPatterns();
         final MethodDescriptor noParams  = MethodDescriptor.parse("()V");
         final MethodDescriptor oneParam  = MethodDescriptor.parse("(I)I");
         final MethodSignature  withThrows = MethodSignature.parse("()V^Ljava/lang/Exception;");
@@ -111,25 +110,25 @@ class PatternHelpersTest {
 
         return Stream.of(
             DynamicContainer.dynamicContainer("hasParams / hasNoParams", Stream.of(
-                matches("hasParams()",    mp.hasParams(), oneParam),
-                notMatches("hasParams()", mp.hasParams(), noParams),
-                matches("hasNoParams()",  mp.hasNoParams(), noParams),
-                notMatches("hasNoParams()", mp.hasNoParams(), oneParam),
-                matches("hasParams(TypePattern...)", mp.hasParams(TypePatterns.isPrimitive()), oneParam),
-                notMatches("hasParams(TypePattern...) - wrong count", mp.hasParams(TypePatterns.isPrimitive(), TypePatterns.isPrimitive()), oneParam)
+                matches("hasParams()",    MethodPatterns.hasParams(), oneParam),
+                notMatches("hasParams()", MethodPatterns.hasParams(), noParams),
+                matches("hasNoParams()",  MethodPatterns.hasNoParams(), noParams),
+                notMatches("hasNoParams()", MethodPatterns.hasNoParams(), oneParam),
+                matches("hasParams(TypePattern...)", MethodPatterns.hasParams(TypePatterns.isPrimitive()), oneParam),
+                notMatches("hasParams(TypePattern...) - wrong count", MethodPatterns.hasParams(TypePatterns.isPrimitive(), TypePatterns.isPrimitive()), oneParam)
             )),
             DynamicContainer.dynamicContainer("hasReturnType", Stream.of(
-                matches("hasReturnType(isVoid)",    mp.hasReturnType(TypePatterns.isVoid()), noParams),
-                notMatches("hasReturnType(isVoid)", mp.hasReturnType(TypePatterns.isVoid()), oneParam)
+                matches("hasReturnType(isVoid)",    MethodPatterns.hasReturnType(TypePatterns.isVoid()), noParams),
+                notMatches("hasReturnType(isVoid)", MethodPatterns.hasReturnType(TypePatterns.isVoid()), oneParam)
             )),
             DynamicContainer.dynamicContainer("hasThrows / hasNoThrows", Stream.of(
-                matches("hasThrows()",             mp.hasThrows(), withThrows),
-                notMatches("hasThrows()",          mp.hasThrows(), noThrows),
-                matches("hasNoThrows()",           mp.hasNoThrows(), noThrows),
-                notMatches("hasNoThrows()",        mp.hasNoThrows(), withThrows),
-                matches("hasThrows(TypePattern...)", mp.hasThrows(TypePatterns.isClassNamed("java/lang/Exception")), withThrows)
+                matches("hasThrows()",             MethodPatterns.hasThrows(), withThrows),
+                notMatches("hasThrows()",          MethodPatterns.hasThrows(), noThrows),
+                matches("hasNoThrows()",           MethodPatterns.hasNoThrows(), noThrows),
+                notMatches("hasNoThrows()",        MethodPatterns.hasNoThrows(), withThrows),
+                matches("hasThrows(TypePattern...)", MethodPatterns.hasThrows(TypePatterns.isClassNamed("java/lang/Exception")), withThrows)
             )),
-            DynamicContainer.dynamicContainer("hasTypeParameters (static)", Stream.of(
+            DynamicContainer.dynamicContainer("hasTypeParameters", Stream.of(
                 matches("hasTypeParameters()",       MethodPatterns.hasTypeParameters(), withTParam),
                 notMatches("hasTypeParameters()",    MethodPatterns.hasTypeParameters(), noThrows),
                 matches("hasNoTypeParameters()",     MethodPatterns.hasNoTypeParameters(), noThrows),

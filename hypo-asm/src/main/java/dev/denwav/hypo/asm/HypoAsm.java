@@ -212,6 +212,7 @@ public final class HypoAsm {
      *
      * @param jar The jar file to use for the {@link HypoContext}.
      * @param func The function to execute with the {@link HypoContext}.
+     * @param <R> The return type of the function.
      * @param <X> The exception the function may throw.
      * @return The result of {@code func}.
      * @throws UncheckedIOException If an IO error occurs.
@@ -237,6 +238,7 @@ public final class HypoAsm {
      * @param withJvm If {@code true}, include the classpath of the currently running JVM as a context provider.
      * @param config Optional, the {@link HypoConfig} for this context.
      * @param func The function to execute with the {@link HypoContext}.
+     * @param <R> The return type of the function.
      * @param <X> The exception the function may throw.
      * @return The result of {@code func}.
      * @throws UncheckedIOException If an IO error occurs.
@@ -264,6 +266,7 @@ public final class HypoAsm {
      * @param withJvm If {@code true}, include the classpath of the currently running JVM as a context provider.
      * @param config Optional, the {@link HypoConfig} for this context.
      * @param func The function to execute with the {@link HypoContext}.
+     * @param <R> The return type of the function.
      * @param <X> The exception the function may throw.
      * @return The result of {@code func}.
      * @throws UncheckedIOException If an IO error occurs.

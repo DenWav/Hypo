@@ -39,10 +39,22 @@ afterEvaluate {
         }
     }
 
+    val javadocLibJars = configurations.create("javadocLibJars") {
+        isCanBeConsumed = false
+        isCanBeResolved = true
+        isTransitive = false
+    }
+    hypoJava.javadocLibs.get().forEach { m ->
+        javadocLibJars.dependencies.add(
+            dependencies.create("${m.module.group}:${m.module.name}:${m.versionConstraint}:javadoc@jar"),
+        )
+    }
+
     // javadoc doesn't like that static.javadoc.io redirects, so we'll manually copy the
     // {element,package}-list for it so it doesn't complain
     val javadocElementList = tasks.register("javadocElementList", DownloadJavadocListFiles::class) {
         dependencies.set(hypoJava.javadocLibs)
+        javadocJars.from(javadocLibJars)
         output.set(layout.buildDirectory.dir("javadocElementLists"))
     }
 

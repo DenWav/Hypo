@@ -164,7 +164,8 @@ public final class HypoContext implements AutoCloseable {
      * Convenience method that simply delegates to {@link ClassDataProvider#stream()} ()} of the
      * {@link #getProvider() standard provider}.
      * @return A {@link Stream} which will iterate over all classes available in this provider.
-     * @see ClassDataProvider#stream() ()
+     * @throws IOException On IO error
+     * @see ClassDataProvider#stream()
      */
     public @NotNull Stream<ClassData> stream() throws IOException {
         return this.getProvider().stream();

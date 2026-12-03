@@ -34,7 +34,7 @@ import org.jetbrains.annotations.NotNull;
  */
 public final class MethodPatterns {
 
-    MethodPatterns() {}
+    private MethodPatterns() {}
 
     /*
      * MethodDescriptor & MethodSignature
@@ -44,7 +44,7 @@ public final class MethodPatterns {
      * A type pattern where the type object is a {@link MethodType}.
      * @return The type pattern.
      */
-    public @NotNull TypePattern isMethod() {
+    public static @NotNull TypePattern isMethod() {
         return (ctx, t) -> t instanceof MethodType;
     }
 
@@ -54,7 +54,7 @@ public final class MethodPatterns {
      * @param predicate The predicate to test against the {@link MethodType}.
      * @return The type pattern.
      */
-    public @NotNull TypePattern isMethod(final Predicate<? super MethodType> predicate) {
+    public static @NotNull TypePattern isMethod(final Predicate<? super MethodType> predicate) {
         return (ctx, t) -> t instanceof final MethodType m && predicate.test(m);
     }
 
@@ -62,7 +62,7 @@ public final class MethodPatterns {
      * A type pattern where the type object is a {@link MethodType}, and the method has at least one parameter.
      * @return The type pattern.
      */
-    public @NotNull TypePattern hasParams() {
+    public static @NotNull TypePattern hasParams() {
         return (ctx, t) -> t instanceof final MethodType m && !m.getParameters().isEmpty();
     }
 
@@ -70,7 +70,7 @@ public final class MethodPatterns {
      * A type pattern where the type object is a {@link MethodType}, and the method has no parameters.
      * @return The type pattern.
      */
-    public @NotNull TypePattern hasNoParams() {
+    public static @NotNull TypePattern hasNoParams() {
         return (ctx, t) -> t instanceof final MethodType m && m.getParameters().isEmpty();
     }
 
@@ -81,7 +81,7 @@ public final class MethodPatterns {
      * @param params Array of type patterns which must match 1:1 with the parameters of the {@link MethodType}.
      * @return The type pattern.
      */
-    public @NotNull TypePattern hasParams(final @NotNull TypePattern... params) {
+    public static @NotNull TypePattern hasParams(final @NotNull TypePattern... params) {
         return (ctx, t) -> {
             if (!(t instanceof final MethodType m)) {
                 return false;
@@ -105,7 +105,7 @@ public final class MethodPatterns {
      * @param returnType The pattern to match the return type of the {@link MethodType}.
      * @return The type pattern.
      */
-    public @NotNull TypePattern hasReturnType(final @NotNull TypePattern returnType) {
+    public static @NotNull TypePattern hasReturnType(final @NotNull TypePattern returnType) {
         return (ctx, t) -> t instanceof final MethodType m && returnType.test(ctx, m.getReturnType());
     }
 
@@ -117,7 +117,7 @@ public final class MethodPatterns {
      * A type pattern where the type object is a {@link MethodDescriptor}.
      * @return The type pattern.
      */
-    public @NotNull TypePattern isMethodDescriptor() {
+    public static @NotNull TypePattern isMethodDescriptor() {
         return (ctx, t) -> t instanceof MethodDescriptor;
     }
 
@@ -127,7 +127,7 @@ public final class MethodPatterns {
      * @param predicate The predicate to test against the {@link MethodDescriptor}.
      * @return The type pattern.
      */
-    public @NotNull TypePattern isMethodDescriptor(final @NotNull Predicate<? super MethodDescriptor> predicate) {
+    public static @NotNull TypePattern isMethodDescriptor(final @NotNull Predicate<? super MethodDescriptor> predicate) {
         return (ctx, t) -> t instanceof final MethodDescriptor d && predicate.test(d);
     }
 
@@ -139,7 +139,7 @@ public final class MethodPatterns {
      * A type pattern where the type object is a {@link MethodSignature}.
      * @return The type pattern.
      */
-    public @NotNull TypePattern isMethodSignature() {
+    public static @NotNull TypePattern isMethodSignature() {
         return (ctx, t) -> t instanceof MethodSignature;
     }
 
@@ -149,7 +149,7 @@ public final class MethodPatterns {
      * @param predicate The predicate to test against the {@link MethodSignature}.
      * @return The type pattern.
      */
-    public @NotNull TypePattern isMethodSignature(final @NotNull Predicate<? super MethodSignature> predicate) {
+    public static @NotNull TypePattern isMethodSignature(final @NotNull Predicate<? super MethodSignature> predicate) {
         return (ctx, t) -> t instanceof final MethodSignature s && predicate.test(s);
     }
 
@@ -157,7 +157,7 @@ public final class MethodPatterns {
      * A type pattern where the type object is a {@link MethodSignature} that has at least one throws signature.
      * @return The type pattern.
      */
-    public @NotNull TypePattern hasThrows() {
+    public static @NotNull TypePattern hasThrows() {
         return (ctx, t) -> {
             if (!(t instanceof final MethodSignature sig)) {
                 return false;
@@ -170,7 +170,7 @@ public final class MethodPatterns {
      * A type pattern where the type object is a {@link MethodSignature} that has no throws signature.
      * @return The type pattern.
      */
-    public @NotNull TypePattern hasNoThrows() {
+    public static @NotNull TypePattern hasNoThrows() {
         return (ctx, t) -> {
             if (!(t instanceof final MethodSignature sig)) {
                 return false;
@@ -187,7 +187,7 @@ public final class MethodPatterns {
      *        {@link MethodSignature}.
      * @return The type pattern.
      */
-    public @NotNull TypePattern hasThrows(final @NotNull TypePattern... throwsClauses) {
+    public static @NotNull TypePattern hasThrows(final @NotNull TypePattern... throwsClauses) {
         return (ctx, t) -> {
             if (!(t instanceof final MethodSignature sig)) {
                 return false;
